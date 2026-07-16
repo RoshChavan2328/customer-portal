@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subcategory__c</fullName>
+    <label>Subcategory</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Email Access</fullName>
+                <label>No Email Access</label>
+                <default>true</default>
+            </value>
+            <value>
+                <fullName>Suspected Account Takeover</fullName>
+                <label>Suspected Account Takeover</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Duplicate Account</fullName>
+                <label>Duplicate Account</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <label>Other</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <required>false</required>
+</CustomField>

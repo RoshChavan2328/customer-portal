@@ -1,0 +1,39 @@
+# Dependency directories
+**/node_modules/
+**/bower_components/
+
+# Build outputs
+**/dist/
+**/.next/
+**/out/
+**/.expo/
+**/.expo-shared/
+**/web-build/
+
+# Environment files and credentials
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+**/*.env
+!**/*.env.example
+
+# Local credentials / keys
+*.key
+*.crt
+*.pem
+private.key
+server.crt
+server.key
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

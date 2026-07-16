@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>OTP_Verification__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Contact.Alternate_Email__c</members>
+        <members>Contact.Pending_Alternate_Email__c</members>
+        <members>Contact.Password_Hash__c</members>
+        <members>Contact.Failed_Login_Attempts__c</members>
+        <members>Contact.Locked_Until__c</members>
+        <members>Account.Is_Self_Serve__c</members>
+        <members>Case.Category__c</members>
+        <members>Case.Subcategory__c</members>
+        <members>Case.Verification_Checklist_Completed__c</members>
+        <members>Case.Verified_By__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Case.Require_Verification_Before_Resolve</members>
+        <name>ValidationRule</name>
+    </types>
+    <types>
+        <members>CustomerPortal_Integration</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>60.0</version>
+</Package>

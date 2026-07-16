@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verification_Checklist_Completed__c</fullName>
+    <label>Verification Checklist Completed</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+    <description>Must be checked by the agent (with at least 2 of 5 identity factors confirmed) before an Account Recovery case can be resolved. Enforced by validation rule.</description>
+</CustomField>

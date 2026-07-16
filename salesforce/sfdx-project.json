@@ -1,0 +1,12 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "customer-portal",
+  "namespace": "",
+  "sfdxProjectJsonSourceApiVersion": "60.0",
+  "sourceApiVersion": "60.0"
+}

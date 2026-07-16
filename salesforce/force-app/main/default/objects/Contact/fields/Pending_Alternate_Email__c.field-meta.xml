@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Alternate_Email__c</fullName>
+    <label>Pending Alternate Email</label>
+    <type>Email</type>
+    <required>false</required>
+    <unique>false</unique>
+    <description>Holds an unconfirmed alternate email. Promoted to Alternate_Email__c only after the customer confirms via OTP/link. Never usable for password recovery while pending.</description>
+</CustomField>
