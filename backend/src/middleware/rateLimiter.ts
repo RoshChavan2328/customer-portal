@@ -38,7 +38,7 @@ function makeRateLimitMiddleware(
 // -----------------------------------------------------------------------
 
 const _authLimiter = new RateLimiterMemory({
-  points: 10,
+  points: 1000, // Increased for heavy testing (was 10)
   duration: 60 * 60, // 1 hour in seconds
   keyPrefix: 'auth',
 });
@@ -49,11 +49,11 @@ export const authRateLimiter = makeRateLimitMiddleware(
 );
 
 // -----------------------------------------------------------------------
-// strictAuthLimiter — 5 req / hour per IP   (login endpoint)
+// strictAuthLimiter — 500 req / hour per IP   (login endpoint)
 // -----------------------------------------------------------------------
 
 const _strictAuthLimiter = new RateLimiterMemory({
-  points: 5,
+  points: 500, // Increased for heavy testing (was 5)
   duration: 60 * 60, // 1 hour in seconds
   keyPrefix: 'strict_auth',
 });
@@ -73,7 +73,7 @@ export const strictAuthLimiter = makeRateLimitMiddleware(
 // -----------------------------------------------------------------------
 
 const _otpLimiter = new RateLimiterMemory({
-  points: 3,
+  points: 100, // Increased for testing (was 3)
   duration: 30 * 60, // 30 minutes in seconds
   keyPrefix: 'otp',
 });
@@ -98,11 +98,11 @@ export async function consumeOtpLimit(contactId: string): Promise<void> {
 }
 
 // -----------------------------------------------------------------------
-// caseRateLimiter — 5 req / 15 min per IP   (POST /support/case)
+// caseRateLimiter — 500 req / 15 min per IP   (POST /support/case)
 // -----------------------------------------------------------------------
 
 const _caseLimiter = new RateLimiterMemory({
-  points: 5,
+  points: 500, // Increased for heavy testing (was 5)
   duration: 15 * 60, // 15 minutes in seconds
   keyPrefix: 'case',
 });
@@ -111,3 +111,4 @@ export const caseRateLimiter = makeRateLimitMiddleware(
   _caseLimiter,
   (req) => req.ip ?? 'unknown'
 );
+
