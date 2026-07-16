@@ -1,7 +1,6 @@
 import { Router, Response } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth';
-import { csrfSkipForMobile } from '../middleware/csrf';
 import { sfGetOne, sfCreate, sfUpdate } from '../salesforce/client';
 import { SFContact, SFOTPRecord, AuthRequest } from '../types';
 import { maskEmail, escapeSoql } from '../services/identity';
@@ -63,7 +62,6 @@ const alternateEmailSchema = z.object({
 
 router.post(
   '/alternate-email',
-  csrfSkipForMobile,
   async (req: AuthRequest, res: Response): Promise<void> => {
     const parsed = alternateEmailSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -141,7 +139,6 @@ const confirmAlternateEmailSchema = z.object({
 
 router.post(
   '/alternate-email/confirm',
-  csrfSkipForMobile,
   async (req: AuthRequest, res: Response): Promise<void> => {
     const parsed = confirmAlternateEmailSchema.safeParse(req.body);
     if (!parsed.success) {

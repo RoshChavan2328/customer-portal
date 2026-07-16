@@ -7,8 +7,6 @@ import cookieParser from 'cookie-parser';
 // Load and validate environment variables first
 import config from './config/env';
 
-// Middleware
-import { globalCsrf } from './middleware/csrf';
 
 // Routes
 import authRouter from './routes/auth';
@@ -46,7 +44,6 @@ app.use(morgan(config.server.isProduction ? 'combined' : 'dev'));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser());
-app.use(globalCsrf);
 
 // -----------------------------------------------------------------------
 // CSRF protection
@@ -97,13 +94,7 @@ app.use((_req: Request, res: Response) => {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
-  // CSRF token errors from csurf
-  if (err?.code === 'EBADCSRFTOKEN') {
-    res.status(403).json({ error: 'Invalid or missing CSRF token.' });
-    return;
-  }
 
-  // Validation / known client errors propagated as HttpError-like objects
   if (err?.status && err.status < 500) {
     res.status(err.status).json({ error: err.message ?? 'Request error.' });
     return;

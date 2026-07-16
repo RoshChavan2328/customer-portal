@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import config from '../config/env';
 import { normalizePhone } from '../middleware/phoneNormalizer';
 import { authRateLimiter, strictAuthLimiter, consumeOtpLimit } from '../middleware/rateLimiter';
-import { csrfProtection, csrfSkipForMobile, getCsrfToken } from '../middleware/csrf';
+import { csrfProtection, getCsrfToken } from '../middleware/csrf';
 import { signJWT, signRecoveryToken, verifyRecoveryToken, isMobileClient } from '../services/jwt';
 import { checkIdentity, maskEmail, validatePasswordStrength, escapeSoql } from '../services/identity';
 import { generateOTP, hashOTP, verifyOTPCode, incrementAttempt, clearAttempt, getAttemptCount, MAX_OTP_ATTEMPTS } from '../services/otp';
@@ -156,7 +156,6 @@ router.post(
   '/signup',
   normalizePhone,
   authRateLimiter,
-  csrfSkipForMobile,
   async (req: Request, res: Response): Promise<void> => {
     const parsed = signupSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -231,7 +230,6 @@ router.post(
   '/login',
   normalizePhone,
   strictAuthLimiter,
-  csrfSkipForMobile,
   async (req: Request, res: Response): Promise<void> => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
