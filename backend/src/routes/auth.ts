@@ -80,26 +80,23 @@ function issueAuthToken(
   req: Request,
   res: Response,
   payload: { contactId: string; accountId: string; email: string }
-): { tokenInBody?: string } {
+): { tokenInBody: string } {
   const clientType = isMobileClient(req) ? 'mobile' : 'web';
   const token = signJWT(payload, clientType);
 
-  if (clientType === 'mobile') {
-    return { tokenInBody: token };
+  if (clientType === 'web') {
+    // Web: set httpOnly cookie as a backup/secure mechanism
+    res.cookie('auth_token', token, {
+      httpOnly: true,
+      secure: config.server.isProduction,
+      sameSite: config.server.isProduction ? 'none' : 'strict',
+      maxAge: COOKIE_MAX_AGE_MS,
+    });
   }
 
-  // Web: set httpOnly cookie
-  // sameSite: 'none' is required for cross-origin requests (Vercel frontend → Render backend)
-  // It must be paired with secure: true (HTTPS only)
-  res.cookie('auth_token', token, {
-    httpOnly: true,
-    secure: config.server.isProduction,
-    sameSite: config.server.isProduction ? 'none' : 'strict',
-    maxAge: COOKIE_MAX_AGE_MS,
-  });
-
-  return {};
+  return { tokenInBody: token };
 }
+
 
 // -----------------------------------------------------------------------
 // Helper — extract valid, unexpired OTP record for a contact

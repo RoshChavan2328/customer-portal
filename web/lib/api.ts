@@ -21,12 +21,20 @@ const api = axios.create({
 // ── Request interceptor: inject CSRF token from cookie ──────────────────────
 api.interceptors.request.use((config) => {
   config.headers['X-Client'] = 'web';
+  
+  // Attach Authorization header if auth_token exists (cookie or localStorage fallback)
+  const token = getCookie('auth_token') || (typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null);
+  if (token) {
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+
   const csrfToken = getCookie('csrf-token');
   if (csrfToken) {
     config.headers['X-CSRF-Token'] = csrfToken;
   }
   return config;
 });
+
 
 // ── Response interceptor: handle 401 by redirecting to login ────────────────
 api.interceptors.response.use(

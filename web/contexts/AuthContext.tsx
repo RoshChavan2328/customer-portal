@@ -45,9 +45,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback((token: string, userData: User) => {
-    // Token is stored as a cookie by the server (httpOnly)
-    // We just update the local state here
-    void token;
+    if (token) {
+      // Store token in cookie so Next.js Middleware can read it
+      document.cookie = `auth_token=${token}; path=/; max-age=604800; SameSite=Strict; Secure`;
+      // Backup in localStorage for API requests
+      localStorage.setItem('auth_token', token);
+    }
     setUser(userData);
   }, []);
 
@@ -57,6 +60,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore errors on logout
     } finally {
+      // Clear cookie
+      document.cookie = 'auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Strict; Secure';
+      // Clear backup
+      localStorage.removeItem('auth_token');
       setUser(null);
       router.push('/login');
     }
