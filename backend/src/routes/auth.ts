@@ -89,10 +89,12 @@ function issueAuthToken(
   }
 
   // Web: set httpOnly cookie
+  // sameSite: 'none' is required for cross-origin requests (Vercel frontend → Render backend)
+  // It must be paired with secure: true (HTTPS only)
   res.cookie('auth_token', token, {
     httpOnly: true,
     secure: config.server.isProduction,
-    sameSite: 'strict',
+    sameSite: config.server.isProduction ? 'none' : 'strict',
     maxAge: COOKIE_MAX_AGE_MS,
   });
 
@@ -353,7 +355,7 @@ router.post('/logout', (_req: Request, res: Response): void => {
   res.clearCookie('auth_token', {
     httpOnly: true,
     secure: config.server.isProduction,
-    sameSite: 'strict',
+    sameSite: config.server.isProduction ? 'none' : 'strict',
   });
   res.json({
     message:
